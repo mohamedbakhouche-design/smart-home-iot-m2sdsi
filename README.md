@@ -53,7 +53,27 @@ AWS IoT Core (broker MQTT, Things, certificats X.509, politique), règles IoT, A
 
 ## Sécurité
 
-Aucun certificat, clé privée, identifiant de compte ni endpoint réel n'est publié dans ce dépôt : ils sont remplacés par des espaces réservés. La politique IoT suit le principe du moindre privilège (`client/maison-*`, `topic/maison/*`).
+### Données sensibles
+Ce dépôt **ne contient aucune donnée secrète**. Les éléments suivants ont été remplacés par des espaces réservés :
+
+| Élément | Valeur dans le dépôt |
+|---|---|
+| Certificat de l'appareil | `PASTE_YOUR_DEVICE_CERTIFICATE_HERE` |
+| Clé privée | `PASTE_YOUR_PRIVATE_KEY_HERE` |
+| Endpoint AWS IoT | `<YOUR_ENDPOINT>-ats.iot.us-east-1.amazonaws.com` |
+| Identifiant de compte AWS (ARN) | `<ACCOUNT_ID>` |
+
+Seul le certificat racine public *Amazon Root CA 1* est conservé. Le fichier `.gitignore` empêche l'ajout de fichiers `*.pem`, `*.key` et `*.crt`.
+
+### Mesures de sécurité du projet
+- **Chiffrement :** MQTT sur TLS 1.2 (port 8883).
+- **Authentification mutuelle :** chaque ESP32 vérifie AWS avec le certificat racine Amazon, et AWS vérifie l'appareil grâce à son certificat X.509.
+- **Politique IoT au moindre privilège :**
+  - `iot:Connect` limité à `client/maison-*`
+  - `iot:Publish` et `iot:Receive` limités à `topic/maison/*`
+  - `iot:Subscribe` limité à `topicfilter/maison/*`
+- **Un identifiant client MQTT par appareil**, car AWS n'autorise qu'une connexion par identifiant.
+- **Permissions IAM :** les fonctions Lambda utilisent un rôle IAM, et Grafana lit CloudWatch grâce au profil d'instance EC2, sans clé d'accès stockée.
 
 ## Protocoles et outils
 
