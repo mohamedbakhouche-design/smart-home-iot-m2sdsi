@@ -3,7 +3,7 @@
 Maison intelligente connectée au Cloud : trois sous-systèmes IoT (ESP32 simulés sur Wokwi) qui publient leurs mesures en **MQTT sur TLS** vers **AWS IoT Core**. Le Cloud traite les messages, envoie des alertes par e-mail, historise les données et affiche tout sur un tableau de bord **Grafana** unique.
 
 **Trinôme :** Bakhouche Mohamed Soultane – Lamrizegar Souad Malak – Ouaret Hadil Houria
-**Université Constantine 2 – Master 2 SDSI – 2025/2026**
+**Université Constantine 2 – Master 2 SDSI – 2026/2027**
 
 ## Architecture
 
