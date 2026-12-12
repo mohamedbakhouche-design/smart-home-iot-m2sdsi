@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "author": "Smart Home Groupe 2 - Energie",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -20, "left": -210, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot2", "top": 80, "left": -210, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 190, "left": -240, "attrs": {} },
+    { "type": "wokwi-resistor", "id": "r1", "top": 300, "left": -200, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led1", "top": 340, "left": -110, "attrs": { "color": "yellow", "label": "Lampe" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 390, "left": -200, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led2", "top": 430, "left": -110, "attrs": { "color": "green", "label": "Etat" } },
+    { "type": "wokwi-resistor", "id": "r3", "top": 480, "left": -200, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led3", "top": 520, "left": -110, "attrs": { "color": "blue", "label": "Clim" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "pot1:VCC", "esp:3V3", "red", [] ],
+    [ "pot1:GND", "esp:GND.1", "black", [] ],
+    [ "pot1:SIG", "esp:34", "green", [] ],
+    [ "pot2:VCC", "esp:3V3", "red", [] ],
+    [ "pot2:GND", "esp:GND.1", "black", [] ],
+    [ "pot2:SIG", "esp:35", "orange", [] ],
+    [ "relay1:VCC", "esp:5V", "red", [] ],
+    [ "relay1:GND", "esp:GND.1", "black", [] ],
+    [ "relay1:IN", "esp:26", "blue", [] ],
+    [ "relay1:COM", "esp:3V3", "red", [] ],
+    [ "relay1:NO", "r1:1", "yellow", [] ],
+    [ "r1:2", "led1:A", "yellow", [] ],
+    [ "led1:C", "esp:GND.1", "black", [] ],
+    [ "esp:27", "r2:1", "green", [] ],
+    [ "r2:2", "led2:A", "green", [] ],
+    [ "led2:C", "esp:GND.1", "black", [] ],
+    [ "esp:25", "r3:1", "blue", [] ],
+    [ "r3:2", "led3:A", "blue", [] ],
+    [ "led3:C", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}
