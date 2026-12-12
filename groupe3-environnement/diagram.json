@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "author": "Mohamed",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -140,
+      "left": -120,
+      "attrs": { "temperature": "25", "humidity": "50" }
+    },
+    { "type": "wokwi-gas-sensor", "id": "mq2", "top": -130, "left": 140, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "ledAlert",
+      "top": 25.2,
+      "left": -255.4,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 176.75,
+      "left": -240,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "dht1:SDA", "esp:15", "green", [ "v341.9", "h196.26" ] ],
+    [ "mq2:VCC", "esp:5V", "red", [ "h39.8", "v371.8", "h-384", "v-86.4" ] ],
+    [ "mq2:GND", "esp:GND.2", "black", [ "h87.8", "v122.3" ] ],
+    [ "mq2:DOUT", "esp:4", "orange", [ "h126.2", "v343.6", "h-302.44" ] ],
+    [ "mq2:AOUT", "esp:34", "blue", [ "v-49.7", "h-272.39" ] ],
+    [ "ledAlert:A", "esp:27", "red", [ "v0" ] ],
+    [ "ledAlert:C", "r1:1", "black", [ "v0" ] ],
+    [ "r1:2", "esp:GND.1", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
